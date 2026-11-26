@@ -15,7 +15,7 @@ export function parseDescription(description = "") {
   return { paragraphs, tech };
 }
 
-export function TechChips({ tech, limit, className = "" }) {
+export function TechChips({ tech, limit = false, className = "" }) {
   if (!tech?.length) return null;
   const shown = limit ? tech.slice(0, limit) : tech;
   const rest = tech.length - shown.length;
