@@ -6,5 +6,41 @@
   .text-edge-outline {
     -webkit-text-stroke: 1px rgba(255,255,255,0.3);
   }
-} 
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(103 232 249 / 0.25);
+    color: #fff;
+  }
+
+  /* Visible, consistent keyboard focus across links and buttons */
+  :focus-visible {
+    outline: 2px solid rgb(103 232 249 / 0.8);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Respect users who prefer less motion. Animations use `forwards`, so
+     collapsing their duration lands them on the final state instantly. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

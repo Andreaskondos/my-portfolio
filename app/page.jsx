@@ -9,21 +9,22 @@ const navigation = [
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center w-screen h-screen overflow-hidden bg-gradient-to-tl from-black via-zinc-700/20 to-black">
+    <div className="flex flex-col items-center justify-center w-full min-h-[100dvh] overflow-hidden bg-gradient-to-tl from-black via-zinc-700/20 to-black">
       <nav className="my-16 animate-fade-in">
-        <ul className="flex items-center justify-center gap-4">
+        <ul className="flex items-center justify-center gap-6">
           {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm duration-500 text-zinc-400 hover:text-zinc-300"
-            >
-              {item.name}
-            </Link>
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="text-sm duration-500 text-zinc-400 hover:text-zinc-200"
+              >
+                {item.name}
+              </Link>
+            </li>
           ))}
         </ul>
       </nav>
-      <div className="hidden w-screen h-px animate-glow md:block animate-fade-left bg-gradient-to-r from-cyan-300/0 via-cyan-300/50 to-cyan-300/0" />
+      <div className="hidden w-full h-px animate-glow md:block animate-fade-left bg-gradient-to-r from-cyan-300/0 via-cyan-300/50 to-cyan-300/0" />
       <Particles
         className="absolute inset-0 -z-10 animate-fade-in"
         quantity={100}
@@ -35,19 +36,22 @@ export default function Home() {
         </span>
       </h1>
 
-      <div className="hidden w-screen h-px animate-glow md:block animate-fade-right bg-gradient-to-r from-cyan-300/0 via-cyan-300/50 to-cyan-300/0" />
-      <div className="my-16 text-center animate-fade-in">
-        <h2 className="text-sm text-zinc-400 ">
-          A versatile full-stack developer who successfully transitioned from a
-          Chief Engineer in the Navy, <br /> bringing a unique blend of
-          technical expertise, adaptability, and problem-solving skills to
-          software development. <br /> My latest creation is the website{" "}
+      <div className="hidden w-full h-px animate-glow md:block animate-fade-right bg-gradient-to-r from-cyan-300/0 via-cyan-300/50 to-cyan-300/0" />
+      <div className="px-6 my-16 text-center animate-fade-in">
+        <h2 className="text-sm leading-6 text-zinc-400">
+          <span className="text-zinc-200">
+            Full-stack developer and former Navy Chief Engineer.{" "}
+          </span>
+          <br /> After years keeping complex marine systems running smoothly, I
+          now channel that same adaptability and engineering discipline into
+          building software for the web. <br /> My latest creation is{" "}
           <Link
             target="_blank"
-            href="https://allaboutmoms.vercel.app"
-            className="underline duration-500 hover:text-zinc-300"
+            rel="noopener noreferrer"
+            href="https://the-meeple-club.vercel.app"
+            className="underline duration-500 underline-offset-4 hover:text-zinc-200"
           >
-            allAboutMoms
+            The-Meeple-Club
           </Link>
           .
         </h2>

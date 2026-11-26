@@ -3,6 +3,7 @@ import React from "react";
 import { Navigation } from "../components/nav";
 import { Card } from "../components/card";
 import { Article } from "./article";
+import { TechChips, parseDescription } from "./project-meta";
 // import { Eye } from "lucide-react";
 
 export const metadata = {
@@ -10,6 +11,14 @@ export const metadata = {
 };
 
 export const allProjects = [
+  {
+    published: true,
+    slug: "the-meeple-club",
+    title: "The Meeple Club",
+    description: `A platform for my local board gaming community created with lots of love and for fun. \n \n Tech used: Vite, FastAPI, TS, NeonDB, Vercel, Render, Resend`,
+    url: "https://the-meeple-club.vercel.app",
+    date: "2026-11-23T00:00:00.000Z",
+  },
   {
     published: true,
     slug: "all-about-moms",
@@ -158,12 +167,10 @@ export const allProjects = [
 export const revalidate = 60;
 export default async function ProjectsPage() {
   const featured = allProjects.find(
-    (project) => project.slug === "all-about-moms"
+    (project) => project.slug === "the-meeple-club",
   );
-  const top2 = allProjects.find((project) => project.slug === "the-wild-oasis");
-  const top3 = allProjects.find(
-    (project) => project.slug === "natours-fullstack"
-  );
+  const top2 = allProjects.find((project) => project.slug === "all-about-moms");
+  const top3 = allProjects.find((project) => project.slug === "the-wild-oasis");
 
   const sorted = allProjects
     .filter((p) => p.published)
@@ -171,22 +178,24 @@ export default async function ProjectsPage() {
       (project) =>
         project.slug !== featured.slug &&
         project.slug !== top2.slug &&
-        project.slug !== top3.slug
+        project.slug !== top3.slug,
     )
     .sort(
       (a, b) =>
         new Date(b.date ?? Number.POSITIVE_INFINITY).getTime() -
-        new Date(a.date ?? Number.POSITIVE_INFINITY).getTime()
+        new Date(a.date ?? Number.POSITIVE_INFINITY).getTime(),
     );
+
+  const featuredInfo = parseDescription(featured.description);
 
   return (
     <div className="relative pb-16">
       <Navigation />
-      <div className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
+      <main className="px-6 pt-20 mx-auto space-y-8 max-w-7xl lg:px-8 md:space-y-16 md:pt-24 lg:pt-32">
         <div className="max-w-2xl mx-auto lg:mx-0">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-100 sm:text-4xl font-display">
             Projects
-          </h2>
+          </h1>
           <p className="mt-4 text-zinc-400">
             In each project there is an iFrame element to show the live demo and
             a link to the website
@@ -196,10 +205,13 @@ export default async function ProjectsPage() {
 
         <div className="grid grid-cols-1 gap-8 mx-auto lg:grid-cols-2 ">
           <Card>
-            <Link href={`/projects/${featured.slug}`}>
-              <article className="relative w-full h-full p-4 md:p-8">
+            <Link
+              href={`/projects/${featured.slug}`}
+              className="block h-full rounded-xl"
+            >
+              <article className="relative flex flex-col w-full h-full p-4 md:p-8">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs text-zinc-100">
+                  <div className="text-xs text-zinc-300">
                     {featured.date ? (
                       <time dateTime={new Date(featured.date).toISOString()}>
                         {Intl.DateTimeFormat(undefined, {
@@ -210,28 +222,29 @@ export default async function ProjectsPage() {
                       <span>SOON</span>
                     )}
                   </div>
-                  {/* <span className="flex items-center gap-1 text-xs text-zinc-500">
-                    <Eye className="w-4 h-4" />{" "}
-                    {Intl.NumberFormat("en-US", { notation: "compact" }).format(
-                      views[featured.slug] ?? 0
-                    )}
-                  </span> */}
                 </div>
 
                 <h2
                   id="featured-post"
-                  className="mt-4 text-3xl font-bold text-zinc-100 group-hover:text-white sm:text-4xl font-display"
+                  className="mt-4 text-3xl font-bold duration-300 text-zinc-100 group-hover:text-white sm:text-4xl font-display"
                 >
                   {featured.title}
                 </h2>
-                <p className="mt-4 leading-8 duration-150 text-zinc-400 group-hover:text-zinc-300">
-                  {featured.description}
-                </p>
-                <div className="absolute bottom-4 md:bottom-8">
-                  <p className="hidden text-zinc-200 hover:text-zinc-50 lg:block">
-                    Read more <span aria-hidden="true">&rarr;</span>
-                  </p>
+                <div className="mt-4 space-y-3 leading-8 duration-300 text-zinc-400 group-hover:text-zinc-300">
+                  {featuredInfo.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
                 </div>
+                <TechChips tech={featuredInfo.tech} className="mt-5" />
+                <p className="pt-8 mt-auto text-sm font-medium duration-300 text-zinc-300 group-hover:text-white">
+                  View project{" "}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0"
+                  >
+                    &rarr;
+                  </span>
+                </p>
               </article>
             </Link>
           </Card>
@@ -239,7 +252,6 @@ export default async function ProjectsPage() {
           <div className="flex flex-col w-full gap-8 mx-auto border-t border-gray-900/10 lg:mx-0 lg:border-t-0 ">
             {[top2, top3].map((project) => (
               <Card key={project.slug}>
-                {/* <Article project={project} views={views[project.slug] ?? 0} /> */}
                 <Article project={project} />
               </Card>
             ))}
@@ -248,38 +260,19 @@ export default async function ProjectsPage() {
         <div className="hidden w-full h-px md:block bg-zinc-800" />
 
         <div className="grid grid-cols-1 gap-4 mx-auto lg:mx-0 md:grid-cols-3">
-          <div className="grid grid-cols-1 gap-4">
-            {sorted
-              .filter((_, i) => i % 3 === 0)
-              .map((project) => (
-                <Card key={project.slug}>
-                  {/* <Article project={project} views={views[project.slug] ?? 0} /> */}
-                  <Article project={project} />
-                </Card>
-              ))}
-          </div>
-          <div className="grid grid-cols-1 gap-4">
-            {sorted
-              .filter((_, i) => i % 3 === 1)
-              .map((project) => (
-                <Card key={project.slug}>
-                  {/* <Article project={project} views={views[project.slug] ?? 0} /> */}
-                  <Article project={project} />
-                </Card>
-              ))}
-          </div>
-          <div className="grid grid-cols-1 gap-4">
-            {sorted
-              .filter((_, i) => i % 3 === 2)
-              .map((project) => (
-                <Card key={project.slug}>
-                  {/* <Article project={project} views={views[project.slug] ?? 0} /> */}
-                  <Article project={project} />
-                </Card>
-              ))}
-          </div>
+          {[0, 1, 2].map((col) => (
+            <div key={col} className="grid grid-cols-1 gap-4 content-start">
+              {sorted
+                .filter((_, i) => i % 3 === col)
+                .map((project) => (
+                  <Card key={project.slug}>
+                    <Article project={project} />
+                  </Card>
+                ))}
+            </div>
+          ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 }
